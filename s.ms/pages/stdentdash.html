@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; }
+        .navbar {
+            background: #2d3e50;
+            color: #fff;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .menu-btn {
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #fff;
+        }
+        .side-nav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 2;
+            top: 0;
+            left: 0;
+            background: #34495e;
+            overflow-x: hidden;
+            transition: 0.3s;
+            padding-top: 60px;
+        }
+        .side-nav.open {
+            width: 250px;
+        }
+        .side-nav a {
+            padding: 12px 24px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            color: #fff;
+            display: block;
+            transition: 0.2s;
+        }
+        .side-nav a:hover {
+            background: #22313f;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            color: #fff;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .main-content {
+            margin-left: 0;
+            transition: margin-left 0.3s;
+            padding: 2rem;
+        }
+        .side-nav.open ~ .main-content {
+            margin-left: 250px;
+        }
+        .notification {
+            background: #ffecb3;
+            color: #795548;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        .complaint-section, .page-section {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            max-width: 500px;
+            margin: 2rem auto 0 auto;
+        }
+        .complaint-section h2, .page-section h2 {
+            margin-top: 0;
+        }
+        .complaint-section textarea {
+            width: 100%;
+            min-height: 80px;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            resize: vertical;
+        }
+        .complaint-section button {
+            background: #2d3e50;
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .profile-pic-preview, .side-profile-pic {
+            display: block;
+            margin: 0 auto 1rem auto;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #2d3e50;
+            background: #e0e0e0;
+        }
+        .side-profile-pic {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+            border: 2px solid #fff;
+        }
+        .dark-mode {
+            background: #181c22 !important;
+            color: #e0e0e0 !important;
+        }
+        .dark-mode .navbar {
+            background: #181c22 !important;
+            color: #e0e0e0 !important;
+        }
+        .dark-mode .side-nav {
+            background: #232a34 !important;
+        }
+        .dark-mode .side-nav a {
+            color: #e0e0e0 !important;
+        }
+        .dark-mode .side-nav a:hover {
+            background: #181c22 !important;
+        }
+        .dark-mode .main-content {
+            background: #181c22 !important;
+            color: #e0e0e0 !important;
+        }
+        .dark-mode .complaint-section,
+        .dark-mode .page-section {
+            background: #232a34 !important;
+            color: #e0e0e0 !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .dark-mode .complaint-section textarea {
+            background: #181c22 !important;
+            color: #e0e0e0 !important;
+            border: 1px solid #444;
+        }
+        .dark-mode .complaint-section button,
+        .dark-mode .page-section button {
+            background: #34495e !important;
+            color: #fff !important;
+        }
+        .dark-mode .notification {
+            background: #232a34 !important;
+            color: #ffe082 !important;
+        }
+        .dark-mode .profile-pic-preview,
+        .dark-mode .side-profile-pic {
+            border: 2px solid #ffe082 !important;
+            background: #232a34 !important;
+        }
+        @media (max-width: 600px) {
+            .side-nav.open {
+                width: 180px;
+            }
+            .side-nav a { font-size: 1rem; }
+            .main-content { padding: 1rem; }
+            .side-profile-pic { width: 60px; height: 60px; }
+        }
+        /* Dark mode toggle button */
+        .dark-toggle-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        .dark-mode .dark-toggle-btn {
+            color: #ffe082 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <button class="menu-btn" onclick="openNav()">&#9776;</button>
+        <span>Student Dashboard</span>
+        <span>
+            <button class="dark-toggle-btn" id="darkToggleBtn" title="Toggle dark mode">&#9790;</button>
+            <span id="user-greeting"></span>
+        </span>
+    </div>
+
+    <div id="sideNav" class="side-nav">
+        <button class="close-btn" onclick="closeNav()">&times;</button>
+        <!-- Profile picture in side nav -->
+        <img id="sideProfilePic" class="side-profile-pic" src="https://ui-avatars.com/api/?name=Student" alt="Profile Picture">
+        <a href="#" onclick="showPage('changePassword')">Change Password</a>
+        <a href="#" onclick="showPage('setProfilePic')">Set Profile Picture</a>
+        <a href="#" onclick="showPage('seeResult')">See Result</a>
+        <a href="#" onclick="showPage('seeAttendance')">See Attendance</a>
+        <a href="#" onclick="showPage('seeSubjects')">See Subjects Offered</a>
+        <a href="#" onclick="showPage('complaint')">Submit Complaint</a>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="notification" id="notification">
+            <strong>New Information:</strong> Your semester results have been updated!
+        </div>
+
+        <div id="changePassword" class="page-section" style="display:none;">
+            <h2>Change Password</h2>
+            <form>
+                <input type="password" placeholder="Current Password" style="width:100%;margin-bottom:10px;"><br>
+                <input type="password" placeholder="New Password" style="width:100%;margin-bottom:10px;"><br>
+                <input type="password" placeholder="Confirm New Password" style="width:100%;margin-bottom:10px;"><br>
+                <button type="button" onclick="alert('Password changed (demo)!')">Change Password</button>
+            </form>
+        </div>
+
+        <div id="setProfilePic" class="page-section" style="display:none;">
+            <h2>Set Profile Picture</h2>
+            <img id="profilePicPreview" class="profile-pic-preview" src="https://ui-avatars.com/api/?name=Student" alt="Profile Picture">
+            <input type="file" id="profilePicInput" accept="image/*"><br><br>
+            <button type="button" onclick="uploadProfilePic()">Upload</button>
+            <div id="profilePicMsg" style="margin-top:10px;color:green;display:none;">Profile picture updated!</div>
+        </div>
+
+        <div id="seeResult" class="page-section" style="display:none;">
+            <h2>Your Results</h2>
+           <div id="seeResult" class="page-section" style="display:none;">
+    <h2>Your Results</h2>
+    <div style="overflow-x:auto;">n 
+        <table style="width:100%;border-collapse:collapse;">
+            <thead>
+                <tr style="background:#f4f6f8;">
+                    <th style="border:1px solid #ccc;padding:8px;">Subject</th>
+                    <th style="border:1px solid #ccc;padding:8px;">Teacher</th>
+                    <th style="border:1px solid #ccc;padding:8px;">Grade</th>
+                    <th style="border:1px solid #ccc;padding:8px;">Marks</th>
+                    <th style="border:1px solid #ccc;padding:8px;">Attendance (out of 10)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="border:1px solid #ccc;padding:8px;">Mathematics</td>
+                    <td style="border:1px solid #ccc;padding:8px;">Mr. Smith</td>
+                    <td style="border:1px solid #ccc;padding:8px;">A</td>
+                    <td style="border:1px solid #ccc;padding:8px;">92</td>
+                    <td style="border:1px solid #ccc;padding:8px;">10</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #ccc;padding:8px;">English</td>
+                    <td style="border:1px solid #ccc;padding:8px;">Ms. Johnson</td>
+                    <td style="border:1px solid #ccc;padding:8px;">B+</td>
+                    <td style="border:1px solid #ccc;padding:8px;">85</td>
+                    <td style="border:1px solid #ccc;padding:8px;">9</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #ccc;padding:8px;">Science</td>
+                    <td style="border:1px solid #ccc;padding:8px;">Dr. Lee</td>
+                    <td style="border:1px solid #ccc;padding:8px;">A-</td>
+                    <td style="border:1px solid #ccc;padding:8px;">89</td>
+                    <td style="border:1px solid #ccc;padding:8px;">10</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #ccc;padding:8px;">History</td>
+                    <td style="border:1px solid #ccc;padding:8px;">Mrs. Brown</td>
+                    <td style="border:1px solid #ccc;padding:8px;">B</td>
+                    <td style="border:1px solid #ccc;padding:8px;">78</td>
+                    <td style="border:1px solid #ccc;padding:8px;">8</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #ccc;padding:8px;">ICT</td>
+                    <td style="border:1px solid #ccc;padding:8px;">Mr. White</td>
+                    <td style="border:1px solid #ccc;padding:8px;">A</td>
+                    <td style="border:1px solid #ccc;padding:8px;">95</td>
+                    <td style="border:1px solid #ccc;padding:8px;">10</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+    </div>
+
+    <div id="seeAttendance" class="page-section" style="display:none;">
+        <h2>Your Attendance</h2>
+        <p>Attendance Rate: <strong>95%</strong></p>
+        <ul>
+        <li>01/03/2024: Present</li>
+        <li>02/03/2024: Present</li>
+        <li>03/03/2024: Absent</li>
+        <li>04/03/2024: Present</li>
+        </ul>
+    </div>
+
+    <div id="seeSubjects" class="page-section" style="display:none;">
+        <h2>Subjects Offered</h2>
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                    <tr style="background:#f4f6f8;">
+                        <th style="border:1px solid #ccc;padding:8px;">Subject</th>
+                        <th style="border:1px solid #ccc;padding:8px;">Teacher</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid #ccc;padding:8px;">Mathematics</td>
+                        <td style="border:1px solid #ccc;padding:8px;">Mr. Smith</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #ccc;padding:8px;">English</td>
+                        <td style="border:1px solid #ccc;padding:8px;">Ms. Johnson</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #ccc;padding:8px;">Science</td>
+                        <td style="border:1px solid #ccc;padding:8px;">Dr. Lee</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #ccc;padding:8px;">History</td>
+                        <td style="border:1px solid #ccc;padding:8px;">Mrs. Brown</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #ccc;padding:8px;">ICT</td>
+                        <td style="border:1px solid #ccc;padding:8px;">Mr. White</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="complaint-section" id="complaint">
+        <h2>Submit a Complaint About Your Result</h2>
+        <form id="complaintForm">
+        <textarea id="complaintText" placeholder="Describe your issue..."></textarea>
+        <button type="submit">Submit Complaint</button>
+        <div id="complaintMsg" style="margin-top:10px;color:green;display:none;">Complaint submitted!</div>
+        </form>
+    </div>
+    </div>
+
+    <!-- Logout Button (top right) -->
+    <button id="logoutBtn" style="position:fixed;top:18px;right:18px;z-index:10;background:#e74c3c;color:#fff;border:none;padding:0.5rem 1.2rem;border-radius:4px;cursor:pointer;font-size:1rem;">Log out</button>
+
+    <script>
+    function openNav() {
+        document.getElementById("sideNav").classList.add("open");
+        document.getElementById("mainContent").style.marginLeft = "250px";
+    }
+    function closeNav() {
+        document.getElementById("sideNav").classList.remove("open");
+        document.getElementById("mainContent").style.marginLeft = "0";
+    }
+
+    // Show only the selected page section
+    function showPage(pageId) {
+        // Hide all sections
+        var sections = ['changePassword', 'setProfilePic', 'seeResult', 'seeAttendance', 'seeSubjects', 'complaint'];
+        sections.forEach(function(id) {
+        document.getElementById(id).style.display = 'none';
+        });
+        // Show the selected section
+        document.getElementById(pageId).style.display = 'block';
+        closeNav();
+    }
+
+    // Simulate notification (show on page load)
+    window.onload = function() {
+        document.getElementById('notification').style.display = 'block';
+        document.getElementById('user-greeting').textContent = "Welcome, Student!";
+        showPage('complaint'); // Show complaint section by default
+
+        // Load profile picture from localStorage if available
+        var savedPic = localStorage.getItem('studentProfilePic');
+        if (savedPic) {
+        document.getElementById('profilePicPreview').src = savedPic;
+        document.getElementById('sideProfilePic').src = savedPic;
+        }
+
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'on') {
+        document.body.classList.add('dark-mode');
+        }
+    };
+
+    // Handle complaint form submission
+    document.getElementById('complaintForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var complaint = document.getElementById('complaintText').value.trim();
+        if (complaint.length === 0) {
+        alert('Please enter your complaint.');
+        return;
+        }
+        document.getElementById('complaintMsg').style.display = 'block';
+        document.getElementById('complaintText').value = '';
+        setTimeout(function() {
+        document.getElementById('complaintMsg').style.display = 'none';
+        }, 2000);
+    });
+
+    // Profile picture preview and upload
+    document.getElementById('profilePicInput').addEventListener('change', function(e) {
+        var file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+        var reader = new FileReader();
+        reader.onload = function(evt) {
+            document.getElementById('profilePicPreview').src = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+        }
+    });
+
+    function uploadProfilePic() {
+        var input = document.getElementById('profilePicInput');
+        var file = input.files[0];
+        if (!file || !file.type.startsWith('image/')) {
+        alert('Please select a valid image file.');
+        return;
+        }
+        var reader = new FileReader();
+        reader.onload = function(evt) {
+        // Save to localStorage for demo purposes
+        localStorage.setItem('studentProfilePic', evt.target.result);
+        document.getElementById('profilePicPreview').src = evt.target.result;
+        document.getElementById('sideProfilePic').src = evt.target.result;
+        document.getElementById('profilePicMsg').style.display = 'block';
+        setTimeout(function() {
+            document.getElementById('profilePicMsg').style.display = 'none';
+        }, 2000);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Dark mode toggle
+    document.getElementById('darkToggleBtn').addEventListener('click', function() {
+        var isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('darkMode', isDark ? 'on' : 'off');
+    });
+
+    // Logout functionality
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        // Clear localStorage (simulate logout)
+        localStorage.removeItem('studentProfilePic');
+        localStorage.removeItem('darkMode');
+        // Redirect to login page or show logged out message
+        window.location.href = "login.html";
+    });
+    </script>
+</body>
+</html>

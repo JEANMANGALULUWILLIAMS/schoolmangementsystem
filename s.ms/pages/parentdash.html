@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parent Dashboard</title>
+<link rel="stylesheet" href="/css/parentdash.css">
+</head>
+<body>
+    <button class="sidebar-toggle" onclick="toggleSidebar()" id="sidebarToggleBtn">&#9776;</button>
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()" id="darkModeToggleBtn">🌙</button>
+    <div class="sidebar" id="sidebar">
+        <div class="profile-container">
+            <img src="https://ui-avatars.com/api/?name=Student" alt="Profile Picture" id="profilePic" class="profile-pic">
+            <label for="profileUpload" class="profile-upload-label">Update Photo</label>
+            <input type="file" accept="image/*" id="profileUpload" class="profile-upload-input">
+        </div>
+        <h2>Parent Dashboard</h2>
+        <ul>
+            <li><button onclick="showSection('results')">Child Result</button></li>
+            <li><button onclick="showSection('attendance')">Child Attendance in School</button></li>
+            <li><button onclick="showSection('schoolinfo')">School Info</button></li>
+        </ul>
+    </div>
+    <div class="main-content" id="mainContent">
+        <div id="results" class="section active">
+            <h3>Child Result</h3>
+            <p>View your child's academic results here.</p>
+            <table border="1" cellpadding="8" style="width:100%; border-collapse:collapse;">
+                <tr>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                </tr>
+                <tr>
+                    <td>Mathematics</td>
+                    <td>85</td>
+                    <td>B</td>
+                </tr>
+                <tr>
+                    <td>English</td>
+                    <td>90</td>
+                    <td>A</td>
+                </tr>
+            </table>
+        </div>
+        <div id="attendance" class="section">
+            <h3>Child Attendance in School</h3>
+            <p>Monitor your child's attendance records.</p>
+            <table border="1" cellpadding="8" style="width:100%; border-collapse:collapse;">
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>2024-06-01</td>
+                    <td>Present</td>
+                </tr>
+                <tr>
+                    <td>2024-06-02</td>
+                    <td>Absent</td>
+                </tr>
+            </table>
+        </div>
+        <div id="schoolinfo" class="section">
+            <h3>School Information</h3>
+            <ul class="school-info-list">
+                <li><strong>Name:</strong> Sunshine International School</li>
+                <li><strong>Address:</strong> 123 Main Street,buea</li>
+                <li><strong>Principal:</strong> Mrs. Jane Doe</li>
+                <li><strong>Contact:</strong>674713030</li>
+                <li><strong>Email:</strong> info@sunshineschool.edu</li>
+                <li><strong>Academic Year:</strong> <span id="academicYear"></span></li>
+            </ul>
+            <div class="chart-container">
+                <canvas id="successPieChart" width="380" height="380"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(function(sec) {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            if(sectionId === 'schoolinfo') {
+                drawPieChart();
+            }
+        }
+
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var mainContent = document.getElementById('mainContent');
+            sidebar.classList.toggle('closed');
+            mainContent.classList.toggle('sidebar-closed');
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            // Change icon
+            var btn = document.getElementById('darkModeToggleBtn');
+            if(document.body.classList.contains('dark-mode')) {
+                btn.textContent = '☀️';
+                localStorage.setItem('parentdash-darkmode', 'on');
+            } else {
+                btn.textContent = '🌙';
+                localStorage.setItem('parentdash-darkmode', 'off');
+            }
+        }
+        // On load, set dark mode if previously chosen
+        (function() {
+            if(localStorage.getItem('parentdash-darkmode') === 'on') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkModeToggleBtn').textContent = '☀️';
+            }
+        })();
+
+        // Draw the pie chart only once
+        let chartDrawn = false;
+        function drawPieChart() {
+            if(chartDrawn) return;
+            var ctx = document.getElementById('successPieChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Passed', 'Failed', 'Distinction'],
+                    datasets: [{
+                        data: [70, 20, 10], // Example data
+                        backgroundColor: [
+                            '#1abc9c',
+                            '#e74c3c',
+                            '#f1c40f'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 18
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: "Student Success Rate",
+                            font: {
+                                size: 22
+                            }
+                        }
+                    }
+                }
+            });
+            chartDrawn = true;
+        }
+
+        // Academic year auto-update
+        function setAcademicYear() {
+            const now = new Date();
+            let startYear = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
+            let endYear = startYear + 1;
+            document.getElementById('academicYear').textContent = startYear + '-' + endYear;
+        }
+        setAcademicYear();
+
+        // Profile picture upload and persistence
+        const profilePic = document.getElementById('profilePic');
+        const profileUpload = document.getElementById('profileUpload');
+
+        // Load saved profile picture if exists
+        (function() {
+            const savedPic = localStorage.getItem('parentdash-profilepic');
+            if(savedPic) {
+                profilePic.src = savedPic;
+            }
+        })();
+
+        profileUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    profilePic.src = evt.target.result;
+                    localStorage.setItem('parentdash-profilepic', evt.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

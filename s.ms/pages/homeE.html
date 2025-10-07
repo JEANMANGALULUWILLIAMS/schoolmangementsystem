@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Management System</title>
+  <link rel="stylesheet" href="/css/homeE.css">
+</head>
+<body>
+  <div class="parallax-container">
+    <div class="parallax-bg" style="background-image: url('background.jpg');"></div>
+    <div class="content">
+      <h1>WELCOME TO OUR MANAGEMENT SYSTEM</h1>
+      <!-- Vertical Parallax Slider -->
+      <div class="vertical-slider-container">
+        <div class="vertical-slider" id="verticalSlider">
+          <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=1200&q=80');">
+        <div class="slide-caption">Inspiring Classrooms</div>
+          </div>
+          <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=1200&q=80');">
+        <div class="slide-caption">Modern Libraries</div>
+          </div>
+          <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80');">
+        <div class="slide-caption">Collaborative Learning</div>
+          </div>
+          <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80');">
+        <div class="slide-caption">Technology in Education</div>
+          </div>
+          <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1200&q=80');">
+        <div class="slide-caption">Outdoor Science Activities</div>
+          </div>
+          <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1517520287167-4bbf64a00d66?auto=format&fit=crop&w=1200&q=80');">
+        <div class="slide-caption">Creative Arts in Schools</div>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <button id="sliderUp">&#9650;</button>
+          <button id="sliderDown">&#9660;</button>
+        </div>
+      </div>
+      <script>
+        const slider = document.getElementById('verticalSlider');
+        const slides = slider.children.length;
+        let currentSlide = 0;
+
+        function updateSlider() {
+          slider.style.transform = `translateY(-${currentSlide * 100}%)`;
+        }
+
+        document.getElementById('sliderUp').onclick = function() {
+          currentSlide = (currentSlide - 1 + slides) % slides;
+          updateSlider();
+        };
+        document.getElementById('sliderDown').onclick = function() {
+          currentSlide = (currentSlide + 1) % slides;
+          updateSlider();
+        };
+
+        // Optional: Auto-slide every 6 seconds
+        setInterval(() => {
+          currentSlide = (currentSlide + 1) % slides;
+          updateSlider();
+        }, 6000);
+      </script>
+      <div class="buttons">
+        
+        
+        
+    
+        <a href="/pages/Addminform.html" class="btn student-btn">ADMIN</a>
+        <a href="/pages/studform.html" class="btn student-btn">STUDENT</a>
+        <a href="/pages/Parentform.html" class="btn student-btn">PARENTS</a>
+        <a href="/pages/teachform.html" class="btn student-btn">TEACHERS</a>
+                                                      
+      </div>
+      <div class="department-cards">
+        <div class="card">
+          <h2>Department of Science</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        
+        </div>
+        <div class="card">
+          <h2>Department of Arts</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Commerce</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Science</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Arts</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Commerce</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div><div class="card">
+          <h2>Department of Science</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Arts</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Commerce</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+   <div class="department-cards1">
+        <div class="card">
+          <h2>WE  gixe quality uction to the children for etter tomorow</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Arts</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Commerce</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Science</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Arts</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Commerce</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div><div class="card">
+          <h2>Department of Science</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Arts</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+        <div class="card">
+          <h2>Department of Commerce</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section3">
+  <footer>
+
+
+
+</footer>
+
+  </div>
+</body>
+</html>
